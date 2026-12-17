@@ -1,0 +1,20 @@
+{
+  "name": "backend-coding-test",
+  "version": "1.0.0",
+  "description": "GraphQL API server for the backend engineer code test",
+  "type": "module",
+  "main": "src/index.js",
+  "private": true,
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.0",
+    "graphql": "^16.9.0",
+    "graphql-type-json": "^0.3.2"
+  }
+}

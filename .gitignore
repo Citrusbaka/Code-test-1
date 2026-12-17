@@ -1,0 +1,12 @@
+# Local environment. Never commit the real token.
+.env
+
+# Dependencies and caches
+node_modules/
+.npm-cache/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
