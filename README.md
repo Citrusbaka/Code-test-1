@@ -23,6 +23,8 @@ npm start
 
 The server starts at `http://localhost:4000/`.
 
+The `curl` commands in this README are written for Git Bash, Linux and macOS terminals. Windows PowerShell treats `curl` as an alias for a different command, so run them in Git Bash instead, or open `http://localhost:4000/` in a browser and use the Apollo Sandbox page.
+
 ### Configuration
 
 Settings are read from environment variables. `npm start` loads them from `.env`.
@@ -288,8 +290,8 @@ npm test
 ```
 
 ```text
-# tests 19
-# pass 19
+# tests 20
+# pass 20
 # fail 0
 ```
 
