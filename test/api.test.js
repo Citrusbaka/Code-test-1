@@ -175,6 +175,36 @@ test('every node in the data can be loaded', async () => {
   );
 });
 
+test('errors: responses never contain stack traces', async () => {
+  const app = createServer({ authToken: TOKEN });
+  const { url } = await startStandaloneServer(app, {
+    listen: { port: 0 },
+    context: async () => ({ dataSources }),
+  });
+  const send = (query) =>
+    fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}` },
+      body: JSON.stringify({ query }),
+    }).then(async (res) => ({ status: res.status, text: await res.text() }));
+
+  try {
+    const invalidField = await send('{ node { nonexistent } }');
+    assert.equal(invalidField.status, 400);
+    assert.equal(JSON.parse(invalidField.text).errors[0].extensions.code, 'GRAPHQL_VALIDATION_FAILED');
+
+    const syntaxError = await send('{ node( }');
+    assert.equal(syntaxError.status, 400);
+
+    for (const { text } of [invalidField, syntaxError]) {
+      assert.equal(text.includes('stacktrace'), false, text);
+      assert.equal(text.includes('node_modules'), false, text);
+    }
+  } finally {
+    await app.stop();
+  }
+});
+
 test('auth: rejects unauthenticated HTTP requests with 401 and accepts a valid token', async () => {
   const app = createServer({ authToken: TOKEN });
   const { url } = await startStandaloneServer(app, {
