@@ -1,10 +1,16 @@
-# Backend Engineer Code Test - GraphQL API Server
+# Chatbot Flow GraphQL API
 
-A GraphQL API server built with Node.js and Apollo Server. It serves the chatbot flow data provided in `data/` and is protected by Bearer token authentication.
+A GraphQL API server built with Node.js and Apollo Server. It serves the chatbot flow data in `data/`: nodes of a chatbot flow together with their triggers, responses, actions and parent nodes. Access is protected by Bearer token authentication.
 
-- **Language**: Node.js
-- **Library**: [Apollo Server](https://www.apollographql.com/docs/apollo-server/) 4.x
-- **Query**: `node(nodeId: ID): NodeObject`
+- **Single query**: `node(nodeId: ID): NodeObject`, with every related object reachable through nested fields
+- **Authentication**: requests without a valid token are rejected with HTTP 401 before any resolver runs
+- **Data access**: the JSON files are loaded once at startup and indexed by ID, so lookups do not touch the disk
+- **Tests**: 20 automated tests, run with Node.js built-in test runner
+
+| | |
+| --- | --- |
+| Language | Node.js |
+| Library | [Apollo Server](https://www.apollographql.com/docs/apollo-server/) 4.x |
 
 ## Requirements
 
@@ -60,7 +66,7 @@ The check runs before any resolver, so an unauthenticated request never reads da
 }
 ```
 
-### Token for this submission
+### Token used in the examples
 
 ```text
 Authorization: Bearer backend-code-test-token
@@ -84,7 +90,7 @@ type Query {
 | --- | --- | --- | --- |
 | `nodeId` | `ID` | No | The `_id` of a node. Returns `null` when omitted or unknown. |
 
-The complete schema is in [`src/graphql/schema.graphql`](src/graphql/schema.graphql). It is the schema provided by the test, plus declarations for the `Long` and `JSON` scalars it uses.
+The complete schema is in [`src/graphql/schema.graphql`](src/graphql/schema.graphql). Besides the `Query` and `NodeObject` types, it declares the `Long` and `JSON` scalars they use.
 
 ### Return rules
 
@@ -251,7 +257,7 @@ The field names in the JSON files do not always match the schema. The resolvers 
 ## Project structure
 
 ```text
-backend-coding-test/
+chatbot-flow-graphql-api/
 ├── src/
 │   ├── index.js                              # Entry point: starts the server and handles shutdown
 │   ├── server.js                             # Creates the Apollo Server

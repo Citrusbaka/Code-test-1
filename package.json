@@ -1,7 +1,7 @@
 {
-  "name": "backend-coding-test",
+  "name": "chatbot-flow-graphql-api",
   "version": "1.0.0",
-  "description": "GraphQL API server for the backend engineer code test",
+  "description": "GraphQL API server for chatbot flow data, built with Node.js and Apollo Server",
   "type": "module",
   "main": "src/index.js",
   "private": true,
